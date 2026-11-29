@@ -11,7 +11,7 @@ export class Favourite extends Component {
     this.state = {
       ProductData: [],
       isLoading: "",
-      mainDiv: "d-none"
+      mainDiv: "d-none",
     }
   }
 
