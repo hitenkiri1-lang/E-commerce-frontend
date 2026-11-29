@@ -21,11 +21,30 @@ export class NavmenuDesktop extends Component {
       ContentOverState: "ContentOverlayClose",
       SearchKey: "",
       SearchRedirectStatus: false,
-      loggedOut: false
+      loggedOut: false,
+      cartCount : 0
     }
     this.SearchOnChange = this.SearchOnChange.bind(this);
     this.SearchOnClick = this.SearchOnClick.bind(this);
     this.SearchRedirect = this.SearchRedirect.bind(this);
+  }
+
+    componentDidMount() {
+    this.loadCartCount();
+    window.addEventListener('cartUpdated', this.loadCartCount);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('cartUpdated', this.loadCartCount);
+  }
+
+  loadCartCount = () => {
+    let product_code = this.props.product_code;
+    axios.get(AppURL.CartCount(product_code))
+      .then(response => {
+        this.setState({ cartCount: response.data })
+      })
+      .catch(() => { });
   }
 
   logout = () => {
@@ -88,7 +107,7 @@ export class NavmenuDesktop extends Component {
           <Link to="/profile" className="h4 btn">Profile</Link>
           <Link to="/" onClick={this.logout} className="h4 btn">Logout</Link>
 
-          <Link to="/cart" className="cart-btn"><i className="fas fa-shopping-cart"></i> 3 Items</Link>
+          <Link to="/cart" className="cart-btn"><i className="fas fa-shopping-cart"></i>  {this.state.cartCount} Items</Link>
         </div>
       )
     }
@@ -102,7 +121,7 @@ export class NavmenuDesktop extends Component {
           <Link to="/login" className="h4 btn">Login</Link>
           <Link to="/register" className="h4 btn">Register</Link>
 
-          <Link to="/cart" className="cart-btn"><i className="fas fa-shopping-cart"></i> 3 Items</Link>
+          <Link to="/cart" className="cart-btn"><i className="fas fa-shopping-cart"></i> 0 Items</Link>
         </div>
       )
 

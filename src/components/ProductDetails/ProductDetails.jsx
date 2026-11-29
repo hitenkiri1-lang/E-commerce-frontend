@@ -12,6 +12,7 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import axios from 'axios';
 import AppURL from '../../api/AppURL';
+import { Navigate } from 'react-router-dom';
 
 
 export class ProductDetails extends Component {
@@ -26,7 +27,8 @@ export class ProductDetails extends Component {
             size: "",
             quantity: "",
             productCode: "",
-            addToCart: "Add To Cart"
+            addToCart: "Add To Cart",
+            
         }
     }
 
@@ -76,6 +78,8 @@ export class ProductDetails extends Component {
                     if (response.data === 1) {
                         toast.success("Product Added Successfully", { position: 'top-right' });
                         this.setState({ addToCart: "Add To Cart" })
+                        window.dispatchEvent(new Event('cartUpdated'));
+                        
                     }
                     else {
                         toast.error("Your request is not done yet ! Try again..", { position: 'top-right' });
@@ -105,6 +109,8 @@ export class ProductDetails extends Component {
         let quantity = event.target.value;
         this.setState({ quantity: quantity })
     }
+
+   
 
     PriceOption(price, special_price) {
         if (special_price == "na") {
@@ -305,7 +311,7 @@ export class ProductDetails extends Component {
                         </Col>
                     </Row>
                 </Container>
-
+                
                 <SuggestedProduct subcategory={subcategory}></SuggestedProduct>
                 <ToastContainer />
             </Fragment>
