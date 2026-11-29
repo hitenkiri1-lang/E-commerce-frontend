@@ -46,10 +46,17 @@ class AppURL {
 
     static addToCart = this.BaseURL + "/addtocart";
 
-     static CartCount(product_code) {
+    static CartCount(product_code) {
         return this.BaseURL + "/cartcount/" + product_code;
     }
+
+    static Addfavourite(product_code) {
+        return this.BaseURL + "/favourite/" + product_code;
+    }
     
+    static FavouriteList(email) {
+        return this.BaseURL + "/favouritelist/" + email;
+    }
 }
 
 

@@ -28,6 +28,7 @@ export class ProductDetails extends Component {
             quantity: "",
             productCode: "",
             addToCart: "Add To Cart",
+            addToFav: "Favourite"
             
         }
     }
@@ -91,9 +92,50 @@ export class ProductDetails extends Component {
                     this.setState({ addToCart: "Add To Cart" })
 
                     console.log("API Error:", error);
-                })
+                });
         }
     }//END addtocart method
+
+    addToFav = () =>
+    {
+        this.setState({addToFav:"Adding..."})
+        let productCode = this.props.data['productList'][0]['product_code'];
+        if(!localStorage.getItem('token'))
+        {
+            toast.warn('Please you have to Login first', { position: 'top-right' });
+            this.setState({ addToFav: "Favourite" });
+            
+        }
+        else
+        {
+            axios.get(AppURL.Addfavourite(productCode),{
+                headers: {
+                    Authorization: 'Bearer ' + localStorage.getItem('token'),
+                    Accept: 'application/json',
+                }
+            })
+                .then(response => {
+                    if (response.data === 1) {
+                        toast.success("Product Added to Favrite", { position: 'top-right' });
+                        this.setState({ addToFav: "Favourite" })
+                        
+                    }
+                    else {
+                        toast.error("Your request is not done yet ! Try again..", { position: 'top-right' });
+                        this.setState({ addToFav: "Favourite" })
+                    }
+                })
+                .catch(error => {
+                    toast.error("Your request is not done yet ! Try again..", { position: 'top-right' });
+                    this.setState({ addToFav: "Favourite" })
+
+                    console.log("API Error:", error);
+                })
+        }
+    }//end add to fav
+
+
+
 
     colorOnChange = (event) => {
         let color = event.target.value;
@@ -292,7 +334,7 @@ export class ProductDetails extends Component {
                                     <div className="input-group mt-3">
                                         <button onClick={this.addToCart} className="btn site-btn m-1 "> <i className="fa fa-shopping-cart"></i>{this.state.addToCart}</button>
                                         <button className="btn btn-primary m-1"> <i className="fa fa-car"></i> Order Now</button>
-                                        <button className="btn btn-primary m-1"> <i className="fa fa-heart"></i> Favourite</button>
+                                        <button onClick={this.addToFav} className="btn btn-primary m-1"> <i className="fa fa-heart"></i>{this.state.addToFav}</button>
                                     </div>
                                 </Col>
                             </Row>

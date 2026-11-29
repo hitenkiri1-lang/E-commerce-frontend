@@ -68,7 +68,7 @@ export class AppRoute extends Component {
 
           <Route path="/productdetails/:code" element={<ProductDetailsPage user={this.state.user}/>} />
           <Route path="/notification" element={<NotificationPage />} />
-          <Route path="/favourite" element={<FavouritePage />} />
+          <Route path="/favourite" element={<FavouritePage user={this.state.user} />} />
           <Route path="/cart" element={<CartPage />} />
 
           <Route path="/productcategory/:category" element={<ProductCategoryPage />} />
