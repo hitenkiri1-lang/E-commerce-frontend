@@ -7,6 +7,11 @@ import InnerImageZoom from 'react-inner-image-zoom';
 import 'react-inner-image-zoom/lib/styles.min.css';
 import SuggestedProduct from './SuggestedProduct'
 import ReviewList from './ReviewList';
+import { toast } from 'react-toastify';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import axios from 'axios';
+import AppURL from '../../api/AppURL';
 
 
 export class ProductDetails extends Component {
@@ -14,7 +19,14 @@ export class ProductDetails extends Component {
     constructor() {
         super();
         this.state = {
-            previewImg: "0"
+            previewImg: "0",
+            isSize: null,
+            isColor: null,
+            color: "",
+            size: "",
+            quantity: "",
+            productCode: "",
+            addToCart: "Add To Cart"
         }
     }
 
@@ -22,6 +34,76 @@ export class ProductDetails extends Component {
     imageOnClick = (event) => {
         let imagesrc = event.target.getAttribute('src');
         this.setState({ previewImg: imagesrc })
+    }
+
+    addToCart = () => {
+        let isSize = this.state.isSize;
+        let isColor = this.state.isColor;
+        let color = this.state.color;
+        let size = this.state.size;
+        let quantity = this.state.quantity;
+        let productCode = this.props.data['productList'][0]['product_code'];
+        let email = this.props.user ? this.props.user.email : null;
+
+        if (isColor === "YES" && color.length === 0) {
+            toast.error('Please Select Color', { position: 'top-right' });
+        }
+        else if (isSize === "YES" && size.length === 0) {
+            toast.error('Please Select Size', { position: 'top-right' });
+        }
+        else if (quantity.length === 0) {
+            toast.error('Please Select quantitiy', { position: 'top-right' });
+        }
+        else if (!localStorage.getItem('token')) {
+            toast.warn('Please you have to Login first', { position: 'top-right' });
+        }
+        else {
+            this.setState({ addToCart: "Adding..." })
+            let MyFormData = new FormData();
+            MyFormData.append("color", color);
+            MyFormData.append("size", size);
+            MyFormData.append("quantity", quantity);
+            MyFormData.append("product_code", productCode);
+            MyFormData.append("email", email);
+
+            axios.post(AppURL.addToCart, MyFormData, {
+                headers: {
+                    Authorization: 'Bearer ' + localStorage.getItem('token'),
+                    Accept: 'application/json',
+                }
+            })
+                .then(response => {
+                    if (response.data === 1) {
+                        toast.success("Product Added Successfully", { position: 'top-right' });
+                        this.setState({ addToCart: "Add To Cart" })
+                    }
+                    else {
+                        toast.error("Your request is not done yet ! Try again..", { position: 'top-right' });
+                        this.setState({ addToCart: "Add To Cart" })
+                    }
+                })
+                .catch(error => {
+                    toast.error("Your request is not done yet ! Try again..", { position: 'top-right' });
+                    this.setState({ addToCart: "Add To Cart" })
+
+                    console.log("API Error:", error);
+                })
+        }
+    }//END addtocart method
+
+    colorOnChange = (event) => {
+        let color = event.target.value;
+        this.setState({ color: color })
+    }
+
+    sizeOnChange = (event) => {
+        let size = event.target.value;
+        this.setState({ size: size })
+    }
+
+    quantityOnChange = (event) => {
+        let quantity = event.target.value;
+        this.setState({ quantity: quantity })
     }
 
     PriceOption(price, special_price) {
@@ -92,6 +174,29 @@ export class ProductDetails extends Component {
         }
 
 
+        if (this.state.isSize === null) {
+            if (size != "na") {
+                this.setState({ isSize: "YES" })
+            }
+            else {
+                this.setState({ isSize: "NO" })
+            }
+        }
+
+        if (this.state.isColor === null) {
+            if (color != "na") {
+                this.setState({ isColor: "YES" })
+            }
+            else {
+                this.setState({ isColor: "NO" })
+            }
+        }
+
+        if (this.state.productCode === null) {
+            this.setState({ productCode: product_code })
+        }
+
+
         return (
             <Fragment>
                 <Container className="BetweenTwoSection">
@@ -147,21 +252,24 @@ export class ProductDetails extends Component {
 
                                     <div className={ColorDiv}>
                                         <h6 className="mt-2">Choose Color</h6>
-                                        <select className="form-control form-select">
+                                        <select onChange={this.colorOnChange} className="form-control form-select">
+                                            <option value="">Choose Color</option>
                                             {ColorOption}
                                         </select>
                                     </div>
 
                                     <div className="">
                                         <h6 className="mt-2">Choose Size</h6>
-                                        <select className="form-control form-select">
+                                        <select onChange={this.sizeOnChange} className="form-control form-select">
+                                            <option value="">Choose Size</option>
                                             {SizeOption}
                                         </select>
                                     </div>
 
                                     <div className="">
                                         <h6 className="mt-2">Choose Quantity</h6>
-                                        <select className="form-control form-select">
+                                        <select onChange={this.quantityOnChange} className="form-control form-select">
+                                            <option value="">Choose Quantity</option>
                                             <option value="1">1</option>
                                             <option value="2">2</option>
                                             <option value="3">3</option>
@@ -176,7 +284,7 @@ export class ProductDetails extends Component {
                                     </div>
 
                                     <div className="input-group mt-3">
-                                        <button className="btn site-btn m-1 "> <i className="fa fa-shopping-cart"></i>  Add To Cart</button>
+                                        <button onClick={this.addToCart} className="btn site-btn m-1 "> <i className="fa fa-shopping-cart"></i>{this.state.addToCart}</button>
                                         <button className="btn btn-primary m-1"> <i className="fa fa-car"></i> Order Now</button>
                                         <button className="btn btn-primary m-1"> <i className="fa fa-heart"></i> Favourite</button>
                                     </div>
@@ -199,7 +307,7 @@ export class ProductDetails extends Component {
                 </Container>
 
                 <SuggestedProduct subcategory={subcategory}></SuggestedProduct>
-
+                <ToastContainer />
             </Fragment>
         )
     }

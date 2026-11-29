@@ -9,6 +9,7 @@
     "@testing-library/user-event": "^13.5.0",
     "axios": "^1.19.0",
     "bootstrap": "^5.3.8",
+    "cogo-toast": "^4.2.3",
     "html-react-parser": "^6.1.5",
     "placeholder-loading": "^0.7.0",
     "react": "^19.2.7",

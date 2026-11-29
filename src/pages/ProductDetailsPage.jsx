@@ -37,7 +37,7 @@ export class ProductDetailsPage extends Component {
     }
     render() {
 
-
+        const User = this.props.user;
         if (this.state.mainDiv == "d-none") {
             return (
                 <Fragment>
@@ -81,7 +81,7 @@ export class ProductDetailsPage extends Component {
                     {/* <SliderLoading isLoading={this.state.isLoading}></SliderLoading> */}
 
 
-                    <ProductDetails data={this.state.ProductData}></ProductDetails>
+                    <ProductDetails data={this.state.ProductData} user={User}></ProductDetails>
                     
 
 
