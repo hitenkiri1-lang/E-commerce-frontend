@@ -58,8 +58,8 @@ class AppURL {
         return this.BaseURL + "/favouritelist/" + email;
     }
 
-    static ProductListBySubCategory(category, subcategory) {
-        return this.BaseURL + "/productlistbysubcategory/" + category + "/" + subcategory;
+    static FavouriteRemove(product_code, email) {
+        return this.BaseURL + "/favouriteremove/" + product_code + "/" + email;
     }
 }
 
