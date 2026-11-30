@@ -37,7 +37,7 @@ export class SuggestedProduct extends Component {
                                 <img className='center' src={ProductList.image} />
                                 <Card.Body>
                                     <p className='product-name-on-card'>{ProductList.title}</p>
-                                    <p className='product-price-on-card'>Price: ${ProductList.price}</p>
+                                    <p className='product-price-on-card'>Price: ₹{ProductList.price}</p>
                                 </Card.Body>
                             </Card>
                         </Link>
@@ -50,7 +50,7 @@ export class SuggestedProduct extends Component {
                                 <img className='center' src={ProductList.image} />
                                 <Card.Body>
                                     <p className='product-name-on-card'>{ProductList.title}</p>
-                                    <p className='product-price-on-card'>Price:<del className="text-secondary">${ProductList.price}</del>  ${ProductList.special_price}</p>
+                                    <p className='product-price-on-card'>Price:<del className="text-secondary">₹{ProductList.price}</del>  ₹{ProductList.special_price}</p>
 
                                 </Card.Body>
                             </Card>

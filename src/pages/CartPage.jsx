@@ -10,6 +10,8 @@ export class CartPage extends Component {
         window.scroll(0, 0)
     }
     render() {
+
+        const User = this.props.user;
         return (
             <Fragment>
                 <div className='Desktop'>
@@ -21,7 +23,7 @@ export class CartPage extends Component {
                 </div>
 
 
-                <Cart></Cart>
+                <Cart user={User}></Cart>
 
 
 
