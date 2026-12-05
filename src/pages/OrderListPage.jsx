@@ -11,6 +11,7 @@ class OrderListPage extends Component {
     }
 
     render() {
+        const User = this.props.user;
         return (
             <Fragment>
                 <div className='Desktop'>
@@ -22,7 +23,7 @@ class OrderListPage extends Component {
                 </div>
 
 
-                <OrderList></OrderList>
+                <OrderList user={User}></OrderList>
 
 
 

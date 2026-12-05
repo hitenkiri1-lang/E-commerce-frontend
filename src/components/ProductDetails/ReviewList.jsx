@@ -29,35 +29,35 @@ class ReviewList extends Component {
         // let Myview = null;
         if (MyList.length > 0) {
             const Myview = MyList.map((ReviewList, i) => {
-                if (ReviewList.reviewer_ratig === "1") {
+                if (ReviewList.reviewer_rating === "1") {
                     return (<div>
                         <p className=" p-0 m-0"><span className="Review-Title">{ReviewList.reviewer_name}</span> <span className="text-success"><i className="fa fa-star"></i></span> </p>
                         <p>{ReviewList.reviewer_comments}</p>
                     </div>
                     )
                 }
-                else if (ReviewList.reviewer_ratig === "2") {
+                else if (ReviewList.reviewer_rating === "2") {
                     return (<div>
                         <p className=" p-0 m-0"><span className="Review-Title">{ReviewList.reviewer_name}</span> <span className="text-success"><i className="fa fa-star"></i> <i className="fa fa-star"></i></span> </p>
                         <p>{ReviewList.reviewer_comments}</p>
                     </div>
                     )
                 }
-                else if (ReviewList.reviewer_ratig === "3") {
+                else if (ReviewList.reviewer_rating === "3") {
                     return (<div>
                         <p className=" p-0 m-0"><span className="Review-Title">{ReviewList.reviewer_name}</span> <span className="text-success"><i className="fa fa-star"></i> <i className="fa fa-star"></i> <i className="fa fa-star"></i></span> </p>
                         <p>{ReviewList.reviewer_comments}</p>
                     </div>
                     )
                 }
-                else if (ReviewList.reviewer_ratig === "4") {
+                else if (ReviewList.reviewer_rating === "4") {
                     return (<div>
                         <p className=" p-0 m-0"><span className="Review-Title">{ReviewList.reviewer_name}</span> <span className="text-success"><i className="fa fa-star"></i> <i className="fa fa-star"></i> <i className="fa fa-star"></i> <i className="fa fa-star"></i> </span> </p>
                         <p>{ReviewList.reviewer_comments}</p>
                     </div>
                     )
                 }
-                else if (ReviewList.reviewer_ratig === "5") {
+                else if (ReviewList.reviewer_rating === "5") {
                     return (<div>
                         <p className=" p-0 m-0"><span className="Review-Title">{ReviewList.reviewer_name}</span> <span className="text-success"><i className="fa fa-star"></i> <i className="fa fa-star"></i> <i className="fa fa-star"></i> <i className="fa fa-star"></i> <i className="fa fa-star"></i> </span> </p>
                         <p>{ReviewList.reviewer_comments}</p>

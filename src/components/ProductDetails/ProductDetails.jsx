@@ -346,7 +346,7 @@ export class ProductDetails extends Component {
                                 </Col>
 
                                 <Col className="" md={6} lg={6} sm={12} xs={12}>
-                                    <ReviewList code={product_id}></ReviewList>
+                                    <ReviewList code={product_code}></ReviewList>
                                 </Col>
                             </Row>
 

@@ -77,7 +77,7 @@ export class AppRoute extends Component {
 
           <Route path="/productbysearch/:searchKey" element={<SearchPage />} />
 
-          <Route path="/orderlist" element={<OrderListPage/>} />
+          <Route path="/orderlist" element={<OrderListPage user={this.state.user}/>} />
         </Routes>
       </Fragment>
     );
