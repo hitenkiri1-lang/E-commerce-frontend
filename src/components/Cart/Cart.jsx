@@ -159,6 +159,10 @@ export class Cart extends Component {
 
     render() {
 
+        if (!localStorage.getItem('token')) {
+            return <Navigate to="/login" />;
+        }
+
         const MyList = this.state.ProductData;
         let totalPriceSum = 0;
         const Myview = MyList.map((ProductList, i) => {

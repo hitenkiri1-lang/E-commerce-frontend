@@ -28,7 +28,9 @@ export class ProductDetails extends Component {
             quantity: "",
             productCode: "",
             addToCart: "Add To Cart",
-            addToFav: "Favourite"
+            addToFav: "Favourite",
+            orderNow: "Order Now",
+            PageRedirectStatus: false
             
         }
     }
@@ -95,6 +97,72 @@ export class ProductDetails extends Component {
                 });
         }
     }//END addtocart method
+
+
+
+    orderNow = () => {
+        let isSize = this.state.isSize;
+        let isColor = this.state.isColor;
+        let color = this.state.color;
+        let size = this.state.size;
+        let quantity = this.state.quantity;
+        let productCode = this.props.data['productList'][0]['product_code'];
+        let email = this.props.user ? this.props.user.email : null;
+
+        if (isColor === "YES" && color.length === 0) {
+            toast.error('Please Select Color', { position: 'top-right' });
+        }
+        else if (isSize === "YES" && size.length === 0) {
+            toast.error('Please Select Size', { position: 'top-right' });
+        }
+        else if (quantity.length === 0) {
+            toast.error('Please Select quantitiy', { position: 'top-right' });
+        }
+        else if (!localStorage.getItem('token')) {
+            toast.warn('Please you have to Login first', { position: 'top-right' });
+        }
+        else {
+            this.setState({ orderNow: "Ordering..." })
+            let MyFormData = new FormData();
+            MyFormData.append("color", color);
+            MyFormData.append("size", size);
+            MyFormData.append("quantity", quantity);
+            MyFormData.append("product_code", productCode);
+            MyFormData.append("email", email);
+
+            axios.post(AppURL.addToCart, MyFormData, {
+                headers: {
+                    Authorization: 'Bearer ' + localStorage.getItem('token'),
+                    Accept: 'application/json',
+                }
+            })
+                .then(response => {
+                    if (response.data === 1) {
+                        toast.success("Product Added Successfully", { position: 'top-right' });
+                        this.setState({ orderNow: "Order Now" })
+                        window.dispatchEvent(new Event('cartUpdated'));
+                        this.setState({PageRedirectStatus:true})
+                        
+                    }
+                    else {
+                        toast.error("Your request is not done yet ! Try again..", { position: 'top-right' });
+                        this.setState({ orderNow: "Order Now" })
+                    }
+                })
+                .catch(error => {
+                    toast.error("Your request is not done yet ! Try again..", { position: 'top-right' });
+                    this.setState({ orderNow: "Order Now" })
+
+                    console.log("API Error:", error);
+                });
+        }
+    }//END ordernow method
+
+    PageRedirect = () => {
+        if (this.state.PageRedirectStatus === true) {
+            return <Navigate to="/cart" />
+        }
+    }
 
     addToFav = () =>
     {
@@ -333,7 +401,7 @@ export class ProductDetails extends Component {
 
                                     <div className="input-group mt-3">
                                         <button onClick={this.addToCart} className="btn site-btn m-1 "> <i className="fa fa-shopping-cart"></i>{this.state.addToCart}</button>
-                                        <button className="btn btn-primary m-1"> <i className="fa fa-car"></i> Order Now</button>
+                                        <button onClick={this.orderNow} className="btn btn-primary m-1"> <i className="fa fa-car"></i> {this.state.orderNow}</button>
                                         <button onClick={this.addToFav} className="btn btn-primary m-1"> <i className="fa fa-heart"></i>{this.state.addToFav}</button>
                                     </div>
                                 </Col>
@@ -356,6 +424,7 @@ export class ProductDetails extends Component {
                 
                 <SuggestedProduct subcategory={subcategory}></SuggestedProduct>
                 <ToastContainer />
+                {this.PageRedirect()}
             </Fragment>
         )
     }

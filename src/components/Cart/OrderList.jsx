@@ -7,6 +7,7 @@ import Modal from 'react-bootstrap/Modal';
 import { toast } from 'react-toastify';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { Navigate } from 'react-router-dom';
 
 
 export class OrderList extends Component {
@@ -20,7 +21,7 @@ export class OrderList extends Component {
             product_name: "",
             product_code: "",
             show: false,
-            ReviewModal : false
+            ReviewModal: false
         }
     }
 
@@ -41,7 +42,7 @@ export class OrderList extends Component {
     ReviewModalClose = () => {
         this.setState({ ReviewModal: false });
     };
-    
+
 
     nameOnChange = (event) => {
         let name = event.target.value;
@@ -76,12 +77,12 @@ export class OrderList extends Component {
         else if (comment.length > 50) {
             toast.error("Comment must be less than 50 characters", { position: "top-center" });
         }
-        else{
+        else {
             let MyFormData = new FormData();
             MyFormData.append('product_code', product_code);
             MyFormData.append('product_name', product_name);
             MyFormData.append('reviewer_name', name);
-            MyFormData.append('reviewer_photo',"");
+            MyFormData.append('reviewer_photo', "");
             MyFormData.append('reviewer_rating', rating);
             MyFormData.append('reviewer_comments', comment);
 
@@ -90,8 +91,7 @@ export class OrderList extends Component {
                     if (response.data == 1) {
                         toast.success("Review posted successfully", { position: "top-right" });
                         this.ReviewModalClose();
-                    }else
-                    {
+                    } else {
                         toast.error("Failed to post review", { position: "top-right" });
                     }
                 })
@@ -103,6 +103,9 @@ export class OrderList extends Component {
     }
 
     render() {
+        if (!localStorage.getItem('token')) {
+            return <Navigate to="/login" />;
+        }
         const MyList = this.state.ProductData;
         const Myview = MyList.map((ProductList, i) => {
             return <div>
@@ -140,26 +143,26 @@ export class OrderList extends Component {
                     <Modal.Body>
 
                         <div className="col-md-12 p-1 col-lg-12 col-sm-12 col-12">
-                                                <label className="form-label">Your Name</label>
-                                                <input onChange={this.nameOnChange} className="form-control" type="text" placeholder="" />
-                                            </div>
+                            <label className="form-label">Your Name</label>
+                            <input onChange={this.nameOnChange} className="form-control" type="text" placeholder="" />
+                        </div>
 
-                                            <div className="col-md-12 p-1 col-lg-12 col-sm-12 col-12">
-                                                <label className="form-label">Select product rating</label>
-                                                <select onChange={this.RatingOnChange} className="form-control">
-                                                    <option value="">Choose</option>
-                                                    <option value="1">1</option>
-                                                    <option value="2">2</option>
-                                                    <option value="3">3</option>
-                                                    <option value="4">4</option>
-                                                    <option value="5">5</option>
-                                                </select>
-                                            </div>
+                        <div className="col-md-12 p-1 col-lg-12 col-sm-12 col-12">
+                            <label className="form-label">Select product rating</label>
+                            <select onChange={this.RatingOnChange} className="form-control">
+                                <option value="">Choose</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
 
-                                             <div className="col-md-12 p-1 col-lg-12 col-sm-12 col-12">
-                                                <label className="form-label">Your Review</label>
-                                                <textarea rows="2" onChange={this.commentOnChange} className="form-control" type="text" placeholder="Write your review here..." />
-                                            </div>
+                        <div className="col-md-12 p-1 col-lg-12 col-sm-12 col-12">
+                            <label className="form-label">Your Review</label>
+                            <textarea rows="2" onChange={this.commentOnChange} className="form-control" type="text" placeholder="Write your review here..." />
+                        </div>
 
                     </Modal.Body>
                     <Modal.Footer>

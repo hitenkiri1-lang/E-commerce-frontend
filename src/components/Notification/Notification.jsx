@@ -1,11 +1,12 @@
 import React, { Component, Fragment } from 'react'
-import { Col, Container, Row, Card, Button} from 'react-bootstrap'
+import { Col, Container, Row, Card, Button } from 'react-bootstrap'
 import Modal from 'react-bootstrap/Modal';
 import { useState } from 'react';
 import handleClose from 'react-bootstrap/Modal';
 import show from 'react-bootstrap/Modal';
 import axios from 'axios';
 import AppURL from '../../api/AppURL';
+import { Navigate } from 'react-router';
 
 export class Notification extends Component {
     constructor() {
@@ -38,6 +39,10 @@ export class Notification extends Component {
         this.setState({ Notificationmsg: Nmsg, Notificationtitle: Ntitle, Notificationdate: Ndate });
     };
     render() {
+
+        if (!localStorage.getItem('token')) {
+            return <Navigate to="/login" />;
+        }
 
         const NotificationList = this.state.NotificationData;
         const MyView = NotificationList.map((NotificationList, i) => {
