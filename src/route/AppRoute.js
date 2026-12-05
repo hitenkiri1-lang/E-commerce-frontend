@@ -21,6 +21,7 @@ import ProfilePage from '../pages/ProfilePage';
 import axios from 'axios';
 import AppURL from '../api/AppURL';
 import NavmenuDesktop from '../components/common/NavmenuDesktop';
+import OrderListPage from '../pages/OrderListPage';
 
 export class AppRoute extends Component {
 
@@ -75,6 +76,8 @@ export class AppRoute extends Component {
           <Route path="/productsubcategory/:category/:subcategory" element={<ProductSubCategoryPage/>} />
 
           <Route path="/productbysearch/:searchKey" element={<SearchPage />} />
+
+          <Route path="/orderlist" element={<OrderListPage/>} />
         </Routes>
       </Fragment>
     );

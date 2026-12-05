@@ -6,9 +6,7 @@ import NavmenuMobile from '../components/common/NavmenuMobile'
 import About from '../components/others/About'
 
 export class AboutPage extends Component {
-    componentDidMount() {
-        window.scroll(0, 0)
-    }
+    
     render() {
         return (
             <Fragment>
