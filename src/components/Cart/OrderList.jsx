@@ -27,13 +27,17 @@ export class OrderList extends Component {
 
 
     componentDidMount() {
-        let email = this.props.user.email;
-        axios.get(AppURL.OrderListByUser(email))
-            .then(response => {
-                this.setState({ ProductData: response.data });
-            })
-            .catch(error => { })
-    }
+    axios.get(AppURL.OrderListByUser, {
+        headers: {
+            Authorization: 'Bearer ' + localStorage.getItem('token'),
+            Accept: 'application/json'
+        }
+    })
+        .then(response => {
+            this.setState({ ProductData: response.data });
+        })
+        .catch(error => { })
+}
 
     ReviewModalOpen = (product_code, product_name) => {
         this.setState({ ReviewModal: true, product_code: product_code, product_name: product_name });
@@ -124,7 +128,7 @@ export class OrderList extends Component {
         return (
             <Fragment>
                 <Container>
-                    <div className="section-title text-center mb-55"><h2>Order History by ({this.props.user.name})</h2>
+                    <div className="section-title text-center mb-55"><h2>Order History by ({this.props.user ? this.props.user.name : ''})</h2>
                         <p>Check your order list</p>
                     </div>
                     <Card>

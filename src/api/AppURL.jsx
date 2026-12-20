@@ -84,9 +84,7 @@ class AppURL {
 
     static CartOrder = this.BaseURL + "/cartorder";
 
-    static OrderListByUser(email) {
-        return this.BaseURL + "/orderlistbyuser/" + email;
-    }
+    static OrderListByUser = this.BaseURL + "/orderlistbyuser";
 
     static PostReview = this.BaseURL + "/postreview";
 }
